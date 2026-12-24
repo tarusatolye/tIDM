@@ -208,3 +208,15 @@ test('kit denetimi (scripts/denetim.mjs) 0 ihlal verir', () => {
   const r = spawnSync('node', [path.join(kok, 'scripts', 'denetim.mjs'), kok], { encoding: 'utf8' });
   assert.equal(r.status, 0, r.stdout);
 });
+
+test('macOS yerelleştirilmiş adı ürün adıyla aynıdır', () => {
+  const kok = path.join(__dirname, '..');
+  const { productName } = require('../package.json').build;
+  for (const dil of ['tr', 'en']) {
+    const s = fs.readFileSync(path.join(kok, 'resources', 'mac', `${dil}.lproj`, 'InfoPlist.strings'), 'utf8');
+    for (const alan of ['CFBundleDisplayName', 'CFBundleName']) {
+      const deger = s.match(new RegExp(`"?${alan}"?\\s*=\\s*"([^"]*)"`))?.[1];
+      assert.equal(deger, productName, `${dil}.lproj ${alan}`);
+    }
+  }
+});
