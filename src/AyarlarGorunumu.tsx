@@ -86,7 +86,7 @@ export const AyarlarGorunumu: React.FC<{ sayfa: "ayarlar" | "hakkinda" }> = ({ s
   }, []);
 
   const baglanti = (url: string) => { invoke("open_external", { url }).catch(console.error); };
-  const simge = <img src={`${import.meta.env.BASE_URL}favicon.svg`} alt="" />;
+  const simge = <img src={`${import.meta.env.BASE_URL}favicon.svg`} alt="" width={24} height={24} />;
 
   if (!yuklendi) return null;
 

@@ -385,7 +385,7 @@ export const App: React.FC = () => {
       <UygulamaKabugu
         surum={__APP_VERSION__}
         uygulama={t.appTitle}
-        simge={<img src={`${import.meta.env.BASE_URL}favicon.svg`} alt="" />}
+        simge={<img src={`${import.meta.env.BASE_URL}favicon.svg`} alt="" width={24} height={24} />}
         className="indir-kabuk"
         arac={
           <>
