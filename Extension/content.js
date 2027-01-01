@@ -143,6 +143,11 @@
         <line x1="12" y1="15" x2="12" y2="3"/>
       </svg>
       <span>Videoyu İndir</span>
+      <div class="dm-video-download-close" role="button" title="Kapat" aria-label="Kapat">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" style="display:block">
+          <path d="M18 6 6 18M6 6l12 12"/>
+        </svg>
+      </div>
     `;
 
     Object.assign(btn.style, {
@@ -179,8 +184,29 @@
 
     let hideTimer = null;
     let isInside = false;
+    // X ile kapatılan sayfa; başka videoya geçilince (YouTube aynı oynatıcıyı kullanır) düğme geri gelir.
+    let closedUrl = null;
+
+    const closeBtn = btn.querySelector('.dm-video-download-close');
+    Object.assign(closeBtn.style, { padding: '2px', margin: '-2px -5px -2px 0', borderRadius: '4px', opacity: '0.7' });
+    closeBtn.addEventListener('mouseenter', () => {
+      closeBtn.style.opacity = '1';
+      closeBtn.style.backgroundColor = 'rgba(255, 255, 255, 0.18)';
+    });
+    closeBtn.addEventListener('mouseleave', () => {
+      closeBtn.style.opacity = '0.7';
+      closeBtn.style.backgroundColor = 'transparent';
+    });
+    closeBtn.addEventListener('click', (e) => {
+      e.preventDefault();
+      e.stopPropagation(); // indirme başlamasın, video da durmasın
+      closedUrl = location.href;
+      btn.style.opacity = '0';
+      btn.style.display = 'none';
+    });
 
     const showButton = () => {
+      if (closedUrl === location.href) return;
       if (hideTimer) {
         clearTimeout(hideTimer);
         hideTimer = null;
