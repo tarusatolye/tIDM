@@ -581,15 +581,15 @@ function applyLoginItem() {
   }
 }
 
-const ANA_PENCERE = { width: 780, height: 600, minWidth: 680, minHeight: 480 };
+const ANA_PENCERE = { width: 1100, height: 720, minWidth: 860, minHeight: 520 };
 
 function createWindow() {
   Menu.setApplicationMenu(null); // Remove default File/Edit menu
 
   mainWindow = new BrowserWindow({
-    // Ana pencere tek boyut (masaüstü standardı §3A): 780×600, en az 680×480, yeniden boyutlanır, ortada açılır.
+    // Ana pencere: indirme tablosu (ad, boyut, durum, hız, eylemler) sığsın diye 1100×720, en az 860×520, yeniden boyutlanır, ortada açılır.
     ...ANA_PENCERE,
-    useContentSize: true, // 780×600 içerik alanı (Tauri iç boyutuyla aynı)
+    useContentSize: true, // içerik alanı boyutu
     center: true,
     resizable: true,
     title: 'tIDM',
